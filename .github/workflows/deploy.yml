@@ -1,0 +1,75 @@
+# ============================================================
+#  GitHub Actions Workflow: Build & Deploy Frontend ke Pages
+#  Repo: ELCloud67/Portofolio-EL-Project
+#  URL output: https://elcloud67.github.io/Portofolio-EL-Project/
+# ============================================================
+# Cara pakai:
+#  1. Taruh file ini di path: .github/workflows/deploy.yml
+#     (relatif dari root repo Portofolio-EL-Project)
+#  2. Push ke branch main.
+#  3. Buka tab "Actions" di GitHub untuk lihat progress.
+#  4. Buka Settings → Pages → Source = "GitHub Actions"
+#     (kalau belum otomatis ter-set).
+# ============================================================
+
+name: Deploy Frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Vite React
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portofolio
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: portofolio/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (Vite)
+        # .env TIDAK ada di repo (di-gitignore), jadi VITE_API_URL kosong.
+        # Frontend pakai data lokal src/data/portofolio.js sebagai fallback.
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: portofolio/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

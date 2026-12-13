@@ -1,0 +1,17 @@
+# Root .gitignore untuk repo Portofolio-EL-Project
+# Folder: portofolio/ (frontend) + apiv1/ (backend)
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env global (kalau ada)
+.env
+.env.local
+
+# Tapi keep .env.example kalau ada
+!.env.example

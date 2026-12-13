@@ -1,0 +1,82 @@
+/**
+ * ============================================================
+ *  FILE PENGATUR WARNA PORTOFOLIO
+ *  Lokasi: src/theme/colors.css
+ *
+ *  Cara pakai:
+ *  1. Ubah nilai HEX di bawah (contoh: #4f46e5)
+ *  2. Simpan — UI otomatis ikut berubah (btn-primary, text-primary, dll)
+ *  3. Tidak perlu mengedit komponen di components/portofolio/
+ *
+ *  Tip:
+ *  - --color-primary          = warna utama (tombol, highlight)
+ *  - --color-primary-content  = teks di atas warna primary (biasanya putih)
+ *  - --color-base-100         = background halaman
+ *  - --color-base-content     = warna teks utama
+ * ============================================================
+ */
+
+/* ---------- LIGHT MODE (default DaisyUI, bisa diganti) ---------- */
+[data-theme="light"],
+:root {
+  /* Latar & teks */
+  --color-base-100: #ffffff;
+  --color-base-200: #f0fdf4;
+  --color-base-300: #dcfce7;
+  --color-base-content: #14532d;
+
+  /* Brand */
+  --color-primary: #059669;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #be185d;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #ea580c;
+  --color-accent-content: #ffffff;
+
+  --color-neutral: #44403c;
+  --color-neutral-content: #fafaf9;
+
+  /* Status */
+  --color-info: #0ea5e9;
+  --color-info-content: #082f49;
+  --color-success: #16a34a;
+  --color-success-content: #052e16;
+  --color-warning: #ca8a04;
+  --color-warning-content: #422006;
+  --color-error: #dc2626;
+  --color-error-content: #450a0a;
+}
+
+/* ---------- DARK MODE ---------- */
+[data-theme="dark"] {
+  /* Latar & teks */
+  --color-base-100: #1c1917;
+  --color-base-200: #292524;
+  --color-base-300: #44403c;
+  --color-base-content: #d6d3d1;
+
+  /* Brand */
+  --color-primary: #34d399;
+  --color-primary-content: #022c22;
+
+  --color-secondary: #f472b6;
+  --color-secondary-content: #500724;
+
+  --color-accent: #fb923c;
+  --color-accent-content: #431407;
+
+  --color-neutral: #57534e;
+  --color-neutral-content: #fafaf9;
+
+  /* Status */
+  --color-info: #38bdf8;
+  --color-info-content: #082f49;
+  --color-success: #4ade80;
+  --color-success-content: #052e16;
+  --color-warning: #facc15;
+  --color-warning-content: #422006;
+  --color-error: #f87171;
+  --color-error-content: #450a0a;
+}
