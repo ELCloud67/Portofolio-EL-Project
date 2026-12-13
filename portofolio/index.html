@@ -5,6 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>myfrontend</title>
+    <script>
+      // SPA Redirect Receiver for GitHub Pages
+      // 404.html redirect ke /Portofolio-EL-Project/?/path
+      // Script ini restore URL ke /Portofolio-EL-Project/path
+      // sehingga React Router bisa match route dengan benar
+      (function(l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname + l.hash + decoded + (l.search[0] === '?' ? '?' : ''));
+        }
+      }(window.location))
+    </script>
   </head>
   <body>
     <div id="root"></div>
